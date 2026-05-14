@@ -1,0 +1,15 @@
+server {
+    listen {{ nginx_port }} default_server;
+    listen [::]:{{ nginx_port }} default_server;
+
+    server_name {{ nginx_server_name }};
+    root {{ nginx_docroot }};
+    
+    index index.html index.htm;
+
+    location / {
+        # First attempt to serve request as file, then
+        # as directory, then fall back to displaying a 404.
+        try_files $uri $uri/ =404;
+    }
+}

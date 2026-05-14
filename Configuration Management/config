@@ -1,0 +1,9 @@
+Host myserver1
+    HostName 10.138.190.136
+    User ansibleadmin
+    IdentityFile ~/.ssh/project_key_1
+
+Host myserver2
+    HostName 10.138.190.136
+    User ansibleadmin
+    IdentityFile ~/.ssh/project_key_2

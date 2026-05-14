@@ -1,0 +1,18 @@
+# tasks file for roles/base
+---
+- name: Update apt cache and upgrade all packages
+  apt:
+    update_cache: yes
+    upgrade: dist
+    cache_valid_time: 3600
+
+- name: Install basic utilities and fail2ban
+  apt:
+    name: "{{ base_packages }}"
+    state: present
+
+- name: Ensure fail2ban is enabled and running
+  service:
+    name: fail2ban
+    state: started
+    enabled: yes

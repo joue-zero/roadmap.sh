@@ -1,0 +1,7 @@
+---
+# tasks file for roles/ssh 
+- name: Add provided public key to authorized_keys
+  ansible.posix.authorized_key:
+    user: "{{ ansible_user }}"
+    state: present
+    key: "{{ ssh_authorized_key }}"

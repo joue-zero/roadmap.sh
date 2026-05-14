@@ -1,0 +1,9 @@
+#cloud-config
+users:
+  - default 
+  - name:  ansibleadmin
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJE2F1j7fPmtazilNRoNuwaWava2rJ+n5/kQo9bMDLNi project-key-1"
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOElsFfGVmk3MzoxY3ahop3amfVbepjBCX1OgrMJukEN project-key-2"

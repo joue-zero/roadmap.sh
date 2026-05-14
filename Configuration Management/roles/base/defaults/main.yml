@@ -1,0 +1,8 @@
+---
+# defaults file for roles/base
+base_packages:
+  - curl
+  - vim
+  - git
+  - fail2ban
+  - ufw

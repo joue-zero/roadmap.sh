@@ -1,0 +1,6 @@
+---
+# defaults file for roles/app
+app_repo_url: 'https://github.com/joue-zero/links.git'
+app_repo_version: 'main'
+# Inherit the global variable
+app_deploy_dir: "{{ project_root_dir }}"

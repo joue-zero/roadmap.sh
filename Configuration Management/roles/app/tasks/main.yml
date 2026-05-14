@@ -1,0 +1,24 @@
+---
+# tasks file for roles/app
+- name: Remove default Nginx index page
+  file:
+    path: "{{ app_deploy_dir }}/index.nginx-debian.html"
+    state: absent
+
+- name: Configure Git to trust the deployment directory
+  command: git config --global --add safe.directory {{ app_deploy_dir }}
+  changed_when: false
+
+- name: Clone static website from GitHub
+  git:
+    repo: "{{ app_repo_url }}"
+    dest: "{{ app_deploy_dir }}"
+    version: "{{ app_repo_version }}"
+    force: yes
+
+- name: Set correct permissions for the web directory
+  file:
+    path: "{{ app_deploy_dir }}"
+    owner: www-data
+    group: www-data
+    recurse: yes

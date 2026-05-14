@@ -1,0 +1,3 @@
+---
+# defaults file for roles/ssh
+ssh_authorized_key: "ssh-ed25519 AAAAC3NzaC1... your-key-here"

@@ -1,0 +1,6 @@
+---
+# defaults file for roles/nginx
+nginx_port: 80
+nginx_server_name: "_"  # The underscore is Nginx's catch-all for any domain/IP
+# Inherit the global variable
+nginx_docroot: "{{ project_root_dir }}"  # Pointing specifically to the dist folder if u need to change it
