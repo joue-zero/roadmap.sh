@@ -20,7 +20,7 @@ Below is the directory of projects completed so far. Each link will take you to 
 
 | Project Name | Category | Description | Status |
 | :--- | :--- | :--- | :--- |
-| [**Server Performance Stats**](./Server\ Performance\ Stats) | Infrastructure / DevOps | A lightweight, dependency-free Bash script for analyzing real-time Linux server performance metrics and security logs directly from the kernel. | ✅ Completed |
+| [**Server Performance Stats**](./Server%20Performance%20Stats) | Infrastructure / DevOps | A lightweight, dependency-free Bash script for analyzing real-time Linux server performance metrics and security logs directly from the kernel. | ✅ Completed |
 | *(More projects coming soon...)* | | | |
 
 > **Note:** You can find the original project ideas and requirements that inspired these builds on the official [roadmap.sh Projects page](https://roadmap.sh/projects).
