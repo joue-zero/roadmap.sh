@@ -22,6 +22,7 @@ Below is the directory of projects completed so far. Each link will take you to 
 | :--- | :--- | :--- | :--- |
 | [**Server Performance Stats**](./Server%20Performance%20Stats) | Infrastructure / DevOps | A lightweight, dependency-free Bash script for analyzing real-time Linux server performance metrics and security logs directly from the kernel. | ✅ Completed |
 | [**Configuration Management**](./Configuration%20Management) | Infrastructure / DevOps | The goal of this project is to introduce you to the basics of configuration management using Ansible. You will write an Ansible playbook to configure a Linux server | ✅ Completed |
+| [**Log Archive Tool**](./Log%20Archive%20Tool) | Infrastructure / DevOps | A tool to archive logs on a set schedule by compressing them and storing them in a new directory | ✅ Completed |
 | *(More projects coming soon...)* | | | |
 
 > **Note:** You can find the original project ideas and requirements that inspired these builds on the official [roadmap.sh Projects page](https://roadmap.sh/projects).
