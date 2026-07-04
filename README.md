@@ -1,44 +1,34 @@
-# 🚀 Roadmap.sh Engineering Projects
+# DevOps Engineering — Hands-On Projects & Reflections
 
-Welcome to my central repository for projects built following the guided learning paths from [roadmap.sh](https://roadmap.sh/). 
+Practical DevOps engineering built on the [roadmap.sh](https://roadmap.sh/projects) project track.
 
-This repository serves as a living portfolio, documenting my journey through advanced software engineering concepts, backend architecture, and infrastructure operations.
-
----
-
-## 🎯 Vision & Mission
-
-**The Vision:** To bridge the gap between theoretical computer science concepts and production-ready engineering. 
-
-**The Mission:** To systematically tackle complex, real-world problems by building robust tools, scalable backend systems, and efficient infrastructure utilities. Each project in this repository is treated as a professional-grade software release—focusing on best practices, clean code, error handling, and comprehensive documentation rather than just "making it work."
+Each project here is a working implementation with a reflection section explaining the real-world reasoning behind every design decision — not just "how to do it" but "why engineers actually do it this way in production."
 
 ---
 
-## 📂 Project Index
+## Projects
 
-Below is the directory of projects completed so far. Each link will take you to the specific project folder containing its own detailed documentation and source code.
-
-| Project Name | Category | Description | Status |
-| :--- | :--- | :--- | :--- |
-| [**Server Performance Stats**](./Server%20Performance%20Stats) | Infrastructure / DevOps | A lightweight, dependency-free Bash script for analyzing real-time Linux server performance metrics and security logs directly from the kernel. | ✅ Completed |
-| [**Configuration Management**](./Configuration%20Management) | Infrastructure / DevOps | The goal of this project is to introduce you to the basics of configuration management using Ansible. You will write an Ansible playbook to configure a Linux server | ✅ Completed |
-| [**Log Archive Tool**](./Log%20Archive%20Tool) | Infrastructure / DevOps | A tool to archive logs on a set schedule by compressing them and storing them in a new directory | ✅ Completed |
-| *(More projects coming soon...)* | | | |
-
-> **Note:** You can find the original project ideas and requirements that inspired these builds on the official [roadmap.sh Projects page](https://roadmap.sh/projects).
+| Project | Skills Demonstrated | Status |
+|---|---|---|
+| [**Server Performance Stats**](./Server%20Performance%20Stats) | Bash scripting · Linux internals · `/proc` filesystem · kernel metrics | ✅ Done |
+| [**Configuration Management**](./Configuration%20Management) | Ansible · idempotent playbooks · inventory · server provisioning | ✅ Done |
+| [**Log Archive Tool**](./Log%20Archive%20Tool) | Bash · cron scheduling · log rotation · compression | ✅ Done |
+| *(More projects in progress...)* | | |
 
 ---
 
-## 🧑‍💻 About the Author
+## What makes this different
 
-**Youssef Elnaggar** *Software Engineer & Backend Developer*
+Most tutorials show you the commands. This repo shows you the reasoning:
 
-I specialize in building robust backend architectures and distributed systems. My focus is on writing high-performance, maintainable code and building cloud-native infrastructure. This repository is a reflection of my continuous learning and dedication to mastering the tools of the trade.
+- Why Ansible playbooks must be idempotent — and what breaks in production when they aren't
+- Why log rotation matters and how to do it safely without data loss
+- How Linux exposes system metrics through the kernel and what each one actually tells you
+- How real engineering teams think about these tools, not just how to install them
 
 ---
 
-## 🤖 AI Acknowledgment
+## Author
 
-In the spirit of modern, efficient engineering, these projects are developed using an AI-assisted workflow. 
-
-I leverage Artificial Intelligence as a collaborative pair programmer to accelerate research, brainstorm architectural solutions, and optimize code structures. While AI assists in drafting and debugging, the architectural decisions, system design, logic verification, and final implementations are entirely my own. This approach allows me to focus on high-level problem solving and delivering production-quality solutions efficiently.
+**Youssef Elnaggar** · DevOps & Cloud Engineer  
+[github.com/joue-zero](https://github.com/joue-zero)
