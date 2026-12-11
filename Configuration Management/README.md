@@ -31,10 +31,10 @@ The goal of this project is to build a reproducible, scalable infrastructure dep
 The Ansible configuration adheres to best practices by decoupling logic from variables using standard role structures:
 
 ```text
-ansible-project/
+Configuration Management/
 ├── inventory/
 │   └── hosts.ini          # Target nodes and connection parameters
-├── setup.yml              # The main playbook and global variable definitions
+├── setup.yaml             # The main playbook and global variable definitions
 └── roles/
     ├── base/              # System updates, fail2ban, and core utilities
     ├── nginx/             # Nginx installation and Jinja2 (.j2) dynamic templating
@@ -52,7 +52,7 @@ ansible-project/
 Generate local SSH keys (`ed25519`), define them in `cloud-init.yaml`, and spin up the environment:
 
 ```bash
-enerate the  ed25519 keys on your local machine
+# Generate the ed25519 keys on your local machine
 ssh-keygen -t ed25519 -C "project-key-1" -f ~/.ssh/project_key_1
 ssh-keygen -t ed25519 -C "project-key-2" -f ~/.ssh/project_key_2
 # Launch the VM with cloud-init bootstrapping
@@ -68,7 +68,7 @@ multipass info my-server
 With the infrastructure running and SSH aliases configured, execute the configuration state:
 
 ```bash
-ansible-playbook -i inventory/hosts.ini setup.yml
+ansible-playbook -i inventory/hosts.ini setup.yaml
 
 ```
 
@@ -76,7 +76,7 @@ ansible-playbook -i inventory/hosts.ini setup.yml
 Thanks to Ansible tags, you can re-deploy specific components without running the entire playbook. For example, to just update the web application:
 
 ```bash
-ansible-playbook -i inventory/hosts.ini setup.yml --tags "app"
+ansible-playbook -i inventory/hosts.ini setup.yaml --tags "app"
 
 ```
 
@@ -84,9 +84,9 @@ ansible-playbook -i inventory/hosts.ini setup.yml --tags "app"
 
 ## 🧠 Technical Highlights & Best Practices
 
-1. **DRY (Don't Repeat Yourself) Variables:** Deployment paths (e.g., `project_root_dir`) are defined exactly once globally in `setup.yml`. The `nginx` and `app` roles inherit this variable dynamically, ensuring that changing the deployment directory requires zero changes to the underlying role logic.
-2. **Jinja2 Templating:** The Nginx role does not rely on static default configurations. It uses a `.j2` template that dynamically calculates the document root (e.g., pointing directly to the `/dist` build folder of the cloned repository).
-3. **Strict Git Security & Idempotency:** Running Git commands as `root` inside directories owned by standard web users (`www-data`) triggers Git's "dubious ownership" security blocks. The `app` role solves this natively by utilizing `become_user: www-data` to execute the clone operation securely, maintaining perfect idempotency on subsequent runs.
+1. **DRY (Don't Repeat Yourself) Variables:** Deployment paths (e.g., `project_root_dir`) are defined exactly once globally in `setup.yaml`. The `nginx` and `app` roles inherit this variable dynamically, ensuring that changing the deployment directory requires zero changes to the underlying role logic.
+2. **Jinja2 Templating:** The Nginx role does not rely on static default configurations. It uses a `.j2` template whose document root comes from the shared `project_root_dir` variable (`/var/www/links`).
+3. **Git ownership handling:** Cloning as `root` into a directory later owned by `www-data` can trigger Git's "dubious ownership" check. The `app` role runs `git config --global --add safe.directory` for the deploy directory, clones with the `git` module, then sets `www-data` ownership recursively on the directory.
 4. **Cloud-Init over Manual Copying:** By injecting public keys directly into the hypervisor's launch sequence via `cloud-init`, the project completely bypasses the need for password authentication or manual `ssh-copy-id` commands.
 
 ---
@@ -97,6 +97,6 @@ This architecture mimics how enterprise fleets are managed.
 
 * **Multipass** acts as a local analog for cloud providers like AWS EC2 or DigitalOcean Droplets.
 * **Cloud-init** is the universal standard used across all major cloud providers to bootstrap instances.
-* **Ansible** replaces brittle Bash scripts. If a company needs to scale from 1 server to 1,000 servers, this exact `setup.yml` playbook remains unchanged—only the `hosts.ini` inventory needs to be updated.
+* **Ansible** replaces brittle Bash scripts. If a company needs to scale from 1 server to 1,000 servers, this exact `setup.yaml` playbook remains unchanged—only the `hosts.ini` inventory needs to be updated.
 
 By abstracting the server state into code, we ensure that if a server dies, a perfect replica can be provisioned and configured in seconds.

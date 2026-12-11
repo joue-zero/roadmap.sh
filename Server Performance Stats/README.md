@@ -42,7 +42,7 @@ sudo ./server-stats.sh
 
 ### How It Works Under the Hood
 
-This script adheres to strict shell-scripting best practices (`set -o pipefail`, POSIX-compliant shebangs) and ensures graceful degradation if certain binaries or permissions are missing.
+This script adheres to strict shell-scripting best practices (`set -o pipefail`, `#!/usr/bin/env bash`) and ensures graceful degradation if certain binaries or permissions are missing.
 
 1. **The CPU Delta Method:** Instead of relying on `top -bn1` (which formats output inconsistently across different `procps` versions), the script reads `/proc/stat` directly. It takes a snapshot of all CPU ticks (user, system, idle, iowait), sleeps for 0.5 seconds, and takes a second snapshot. By calculating the mathematical delta between these two states, it derives an exact, universal CPU usage percentage.
 2. **Native Process Sorting:** The script utilizes the kernel's process table directly via `ps --sort=-%cpu` and `ps --sort=-%mem`, eliminating the need to pipe output into secondary sorting binaries, thereby reducing computational overhead.

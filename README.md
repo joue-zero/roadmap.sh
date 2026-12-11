@@ -1,34 +1,81 @@
-# DevOps Engineering — Hands-On Projects & Reflections
+# DevOps hands-on projects
 
-Practical DevOps engineering built on the [roadmap.sh](https://roadmap.sh/projects) project track.
-
-Each project here is a working implementation with a reflection section explaining the real-world reasoning behind every design decision — not just "how to do it" but "why engineers actually do it this way in production."
-
----
+Working solutions to projects from the [roadmap.sh DevOps project track](https://roadmap.sh/projects).
+Each project folder has its own README with usage notes and a short reflection on how the same
+problem is handled in production, for example `logrotate` or Prometheus instead of a custom script.
 
 ## Projects
 
-| Project | Skills Demonstrated | Status |
+| Project | What it is | Tools |
 |---|---|---|
-| [**Server Performance Stats**](./Server%20Performance%20Stats) | Bash scripting · Linux internals · `/proc` filesystem · kernel metrics | ✅ Done |
-| [**Configuration Management**](./Configuration%20Management) | Ansible · idempotent playbooks · inventory · server provisioning | ✅ Done |
-| [**Log Archive Tool**](./Log%20Archive%20Tool) | Bash · cron scheduling · log rotation · compression | ✅ Done |
-| *(More projects in progress...)* | | |
+| [Server Performance Stats](./Server%20Performance%20Stats) | One Bash script that prints a Linux server's health: OS and uptime, load average, CPU, memory and disk usage, top 5 processes by CPU and by memory, and the count of failed SSH logins. | Bash, `/proc`, `ps`, `awk` |
+| [Log Archive Tool](./Log%20Archive%20Tool) | A CLI that archives a log directory into a timestamped `.tar.gz` under `~/log_archives`. It stores a hash of the directory and skips the run when nothing has changed. | Bash, `tar`, `md5sum`, cron |
+| [Configuration Management](./Configuration%20Management) | Creates an Ubuntu VM with cloud-init, then configures it with an Ansible playbook split into four roles (base, nginx, app, ssh) that deploys a static site behind Nginx. | Multipass, cloud-init, Ansible, Jinja2, Nginx |
 
----
+## How the Configuration Management project fits together
 
-## What makes this different
+![Configuration Management overview](docs/diagrams/configuration-management.svg)
 
-Most tutorials show you the commands. This repo shows you the reasoning:
+The two Bash projects are single scripts, so they have no diagram.
 
-- Why Ansible playbooks must be idempotent — and what breaks in production when they aren't
-- Why log rotation matters and how to do it safely without data loss
-- How Linux exposes system metrics through the kernel and what each one actually tells you
-- How real engineering teams think about these tools, not just how to install them
+## What each project shows
 
----
+**Server Performance Stats.** Reads `/proc/stat` twice, 0.5 seconds apart, and computes CPU
+usage from the tick difference instead of parsing `top`. Memory and disk come from `free` and
+`df`, process rankings from `ps --sort`. The failed-login count reads `/var/log/auth.log` or
+`/var/log/secure` and needs read access to them. Reflection in the README: Node Exporter,
+Prometheus, Grafana and CloudWatch as the production version of the same idea.
 
-## Author
+**Log Archive Tool.** Runs under `set -euo pipefail`, validates its argument, builds one hash from
+every file in the directory, and compares it with the last stored hash before archiving. Each
+run is logged to `archive_history.log`. Reflection in the README: `logrotate` for single hosts,
+and log shippers with central aggregation for ephemeral servers. The `commands-notes.md` file
+is a saved chat transcript used while working out the hashing command and `set -euo pipefail`.
 
-**Youssef Elnaggar** · DevOps & Cloud Engineer  
-[github.com/joue-zero](https://github.com/joue-zero)
+**Configuration Management.** Separates variables from logic with Ansible roles, uses tags to
+re-run one role, renders the Nginx config from a Jinja2 template, and installs and enables
+fail2ban. The shared `project_root_dir` variable is defined once in the playbook and reused by
+the nginx and app roles.
+
+## How to run
+
+All three need a Linux environment.
+
+```bash
+# Server Performance Stats
+cd "Server Performance Stats"
+chmod +x server-stats.sh
+./server-stats.sh            # use sudo to include the failed-login count
+
+# Log Archive Tool
+cd "Log Archive Tool"
+chmod +x log-archive.sh
+./log-archive.sh /var/log    # archives land in ~/log_archives
+```
+
+For Configuration Management you need Multipass and Ansible with the `ansible.posix` collection.
+Before the first run:
+
+1. Generate your own key pair and replace the two public keys in `cloud-init.yaml`.
+2. Launch the VM, then put its IP into `inventory/hosts.ini` (the file holds the address of the
+   author's VM).
+3. Set `ssh_authorized_key` for the `ssh` role. Its default is a placeholder.
+
+```bash
+cd "Configuration Management"
+multipass launch --name my-server --cloud-init cloud-init.yaml
+multipass info my-server     # note the IPv4 address
+ansible-playbook -i inventory/hosts.ini setup.yaml
+ansible-playbook -i inventory/hosts.ini setup.yaml --tags app   # redeploy the site only
+```
+
+Full steps are in each project's README.
+
+## Known gaps
+
+- None of the scripts or playbooks have automated tests or CI.
+- The Log Archive Tool keeps one state hash for all directories, so alternating between two
+  target directories makes it archive every time.
+- The Server Performance Stats failed-login count can print two lines when there are no matches.
+- The ansible roles `base`, `nginx`, `app` and `ssh` still carry the placeholder `README.md` and
+  `meta/main.yml` generated by `ansible-galaxy init`.
